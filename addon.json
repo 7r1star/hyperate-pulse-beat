@@ -1,0 +1,40 @@
+{
+  "id": "pulse-beat",
+  "name": "Puls-Beat",
+  "version": "1.0.1",
+  "description": "Ein hörbarer Herzschlag im aktuellen BPM-Tempo – ab deiner Pulsgrenze und mit sanft steigender Lautstärke.",
+  "author": "7r1star",
+  "permissions": ["heartRate", "sound"],
+  "network": [],
+  "settings": [
+    {
+      "key": "threshold", "type": "number", "label": "Ton ab (BPM)",
+      "default": 100, "min": 40, "max": 220,
+      "help": "Ab diesem Puls wird der Herzschlag hörbar. Darunter blendet er aus. Zum Beispiel 100 oder 120 BPM."
+    },
+    {
+      "key": "fullVolumeAt", "type": "number", "label": "Maximale Lautstärke ab (BPM)",
+      "default": 140, "min": 40, "max": 250,
+      "help": "Zwischen Startgrenze und diesem Wert steigt die Lautstärke sanft. Für eine feste Lautstärke beide Lautstärkewerte gleich einstellen. Liegt dieser Wert auf oder unter der Startgrenze, gilt dort bereits die maximale Lautstärke."
+    },
+    {
+      "key": "minVolume", "type": "number", "label": "Lautstärke an der Startgrenze (%)",
+      "default": 8, "min": 0, "max": 100,
+      "help": "Die Anfangslautstärke wird auf die eingestellte maximale Lautstärke begrenzt."
+    },
+    {
+      "key": "maxVolume", "type": "number", "label": "Maximale Lautstärke (%)",
+      "default": 35, "min": 0, "max": 100
+    },
+    {
+      "key": "fadeSeconds", "type": "number", "label": "Lautstärke-Übergang (Sekunden)",
+      "default": 2, "min": 0.2, "max": 5,
+      "help": "Ungefähre Zeit für Lautstärkeänderungen. Das Schlagtempo folgt unabhängig davon dem jeweils neuesten BPM-Wert."
+    },
+    { "key": "muted", "type": "toggle", "label": "Stummschalten", "default": false },
+    {
+      "key": "test", "type": "toggle", "label": "Test", "default": false,
+      "help": "Spielt sofort mit 120 BPM oder, bei höherer Startgrenze, mit Startgrenze + 10 BPM. Verwendet deine Lautstärke und beachtet Stummschalten. Nach dem Ausschalten wird auf einen neuen Pulswert gewartet."
+    }
+  ]
+}
