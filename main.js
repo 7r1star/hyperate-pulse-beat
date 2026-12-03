@@ -6,7 +6,7 @@
   const SIGNAL_TIMEOUT_MS = 60000;
   const LOOKAHEAD_SECONDS = 0.15;
   const DEFAULTS = {
-    threshold: 100, fullVolumeAt: 140, minVolume: 8, maxVolume: 35,
+    threshold: 100, fullVolumeAt: 140, minVolume: 8, maxVolume: 35, masterVolume: 100,
     fadeSeconds: 2, muted: false, test: false
   };
 
@@ -44,6 +44,7 @@
       fullVolumeAt: number(input.fullVolumeAt, DEFAULTS.fullVolumeAt, 40, 250),
       minVolume: number(input.minVolume, DEFAULTS.minVolume, 0, 100),
       maxVolume: maxVolume,
+      masterVolume: number(input.masterVolume, DEFAULTS.masterVolume, 0, 200),
       fadeSeconds: number(input.fadeSeconds, DEFAULTS.fadeSeconds, 0.2, 5),
       muted: input.muted === true,
       test: input.test === true
@@ -62,7 +63,9 @@
     const span = settings.fullVolumeAt - settings.threshold;
     const fraction = span <= 0 ? 1 : Math.min(1, (bpm - settings.threshold) / span);
     const minimum = Math.min(settings.minVolume, settings.maxVolume);
-    return (minimum + fraction * (settings.maxVolume - minimum)) / 100;
+    const pulseVolume = (minimum + fraction * (settings.maxVolume - minimum)) / 100;
+    // Scale the whole pulse-driven curve; keep headroom in the synthesized buffer.
+    return Math.min(1, pulseVolume * settings.masterVolume / 100);
   }
 
   function makeHeartbeat(audio) {

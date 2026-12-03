@@ -1,12 +1,17 @@
 {
   "id": "pulse-beat",
   "name": "Puls-Beat",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Ein hörbarer Herzschlag im aktuellen BPM-Tempo – ab deiner Pulsgrenze und mit sanft steigender Lautstärke.",
   "author": "7r1star",
   "permissions": ["heartRate", "sound"],
   "network": [],
   "settings": [
+    {
+      "key": "masterVolume", "type": "number", "label": "Gesamtlautstärke (%)",
+      "default": 100, "min": 0, "max": 200,
+      "help": "Passt den gesamten Ton an dein Setup an, auch im Test: 0 = stumm, 50 = leiser, 100 = bisheriger Pegel, 200 = lauter. Die Lautstärke steigt weiterhin mit dem Puls. Der Ausgangspegel wird gegen Übersteuerung begrenzt."
+    },
     {
       "key": "threshold", "type": "number", "label": "Ton ab (BPM)",
       "default": 100, "min": 40, "max": 220,

@@ -4,6 +4,8 @@ Ein eigenständiges Audio-Addon für [HypeRate Desktop](https://www.hyperate.io)
 
 Ab deiner eingestellten Pulsgrenze hörst du einen dumpfen Herzschlag im Tempo des aktuell gemeldeten BPM-Werts. Zwischen Startgrenze und oberer Grenze steigt die Lautstärke sanft. Unter der Startgrenze blendet der Ton aus.
 
+**Neu in Version 1.0.2:** Mit **Gesamtlautstärke (%)** kannst du den gesamten Ton leiser oder lauter stellen, auch im Testmodus. 100 % entspricht dem bisherigen Pegel; deine bisherigen Einstellungen bleiben erhalten.
+
 ## Unter Windows installieren
 
 1. `pulse-beat.zip` **entpacken**.
@@ -15,19 +17,26 @@ Ab deiner eingestellten Pulsgrenze hörst du einen dumpfen Herzschlag im Tempo d
 
 Es sind keine zusätzliche Software, keine Pakete und kein Build-Schritt nötig. Das Addon hat eine eigene ID und wird als eigene Kachel angezeigt. Es verwendet kein Overlay.
 
+**Vorhandenes Addon aktualisieren:** Das Addon ausschalten, die ZIP entpacken und alle Dateien aus dem enthaltenen Ordner `pulse-beat` in deinen bestehenden Ordner `addons\pulse-beat` kopieren und ersetzen. Danach unter **Integrations → Puls-Beat** wieder einschalten und die geänderten Dateien bestätigen. Es kommen keine neuen Berechtigungen hinzu. Zum Veröffentlichen des Updates anschließend **Send a new version** verwenden.
+
 ## Einstellungen
 
 | Einstellung | Standard | Bedeutung |
 | --- | --- | --- |
+| Gesamtlautstärke | 100 % | Gesamtpegel von 0 bis 200 %. 0 = stumm, 50 = leiser, 100 = bisheriger Pegel, 200 = lauter. Wirkt auf Live-Puls und Test. |
 | Ton ab (BPM) | 100 | Ab einschließlich dieser Grenze beginnt der Ton. Du kannst zum Beispiel 120 einstellen. |
 | Maximale Lautstärke ab (BPM) | 140 | Ab diesem Wert erreicht der Ton die eingestellte maximale Lautstärke. Liegt der Wert auf oder unter der Startgrenze, wird ab der Startgrenze die maximale Lautstärke verwendet. |
 | Lautstärke an der Startgrenze | 8 % | Anfangslautstärke; wird auf das eingestellte Maximum begrenzt. |
-| Maximale Lautstärke | 35 % | Oberer Lautstärkewert des Addons. Die tatsächliche Hörlautstärke hängt zusätzlich von Windows, Kopfhörern und Lautsprechern ab. |
+| Maximale Lautstärke | 35 % | Oberer Lautstärkewert vor Anpassung durch die Gesamtlautstärke. Die tatsächliche Hörlautstärke hängt zusätzlich von Windows, Kopfhörern und Lautsprechern ab. |
 | Lautstärke-Übergang | 2 Sekunden | Ungefähre Zeit für weiche Lautstärkeänderungen. Beim Unterschreiten der Grenze wird zügig ausgeblendet. |
 | Stummschalten | Aus | Schaltet auch den Test stumm. |
 | Test | Aus | Spielt ohne Sensor mit 120 BPM. Liegt deine Startgrenze höher, werden stattdessen Startgrenze + 10 BPM verwendet. |
 
 Für eine **gleichbleibende Lautstärke oberhalb der Grenze** stellst du Anfangs- und Maximallautstärke auf denselben Prozentwert.
+
+**Zu laut oder zu leise?** Schalte **Test** ein und ändere **Gesamtlautstärke (%)**, zum Beispiel auf 50 oder 150. Die Änderung wirkt sofort mit dem eingestellten weichen Übergang, ohne den Schlagrhythmus zu ändern. Danach Test wieder ausschalten. Du musst die beiden pulsabhängigen Lautstärkewerte dafür nicht verändern.
+
+Die Gesamtlautstärke multipliziert den Pegel: 50 % halbiert ihn, 200 % verdoppelt ihn. Das bedeutet nicht, dass der Ton subjektiv genau halb oder doppelt so laut klingt. Der Ausgangspegel ist auf 100 % begrenzt, damit das erzeugte Signal nicht übersteuert. Bei bereits hohen Anfangs- oder Maximallautstärken kann diese Grenze deshalb früher erreicht sein.
 
 ## Tempo und Klang
 
@@ -51,7 +60,7 @@ Zwischen Messwerten wird der letzte gültige BPM-Wert verwendet. Erst nach minde
 
 **Schwelle und Lautstärke:** `Test` ausschalten und auf der Addon-Seite **Try it out → Through the zones** starten. Unter 100 BPM bleibt es still; ab 100 beginnt der Herzschlag. Beim weiteren Anstieg wird er lauter und folgt dem gemeldeten BPM-Tempo. **Heart rate rises** funktioniert bei der Standardgrenze ebenfalls, wenn die Simulation diese Grenze erreicht.
 
-Stummschalten und 0 % Maximallautstärke gelten auch im Test. Wenn nichts zu hören ist, diese Einstellungen, die Sound-Berechtigung und den Windows-Lautstärkemixer prüfen. Fehlermeldungen findest du auf der Addon-Seite im Log; dort gibt es auch einen Neustart-Button.
+Stummschalten, 0 % Gesamtlautstärke und 0 % Maximallautstärke gelten auch im Test. Wenn nichts zu hören ist, diese Einstellungen, die Sound-Berechtigung und den Windows-Lautstärkemixer prüfen. Fehlermeldungen findest du auf der Addon-Seite im Log; dort gibt es auch einen Neustart-Button.
 
 ## Berechtigungen und Daten
 
